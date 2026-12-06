@@ -4,7 +4,7 @@
     if(!isset($_SESSION['email'])){
         header('location:index.php');
     }else{
-        $user_id=$_GET['id'];
+        $user_id=intval($_SESSION['id']);
         $confirm_query="update users_items set status='Confirmed' where user_id=$user_id";
         $confirm_query_result=mysqli_query($con,$confirm_query) or die(mysqli_error($con));
         
